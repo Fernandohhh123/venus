@@ -32,7 +32,7 @@ syscall_vt:
     dw      poweroff        ; 0x07
     dw      0x0000          ; 0x08
     dw      0x0000          ; 0x09
-    dw      0x0000          ; 0x0a
+    dw      list_archives   ; 0x0a
     dw      0x0000          ; 0x0b
     dw      0x0000          ; 0x0c
     dw      0x0000          ; 0x0d
