@@ -56,8 +56,10 @@ ah = 0x08 [ ! ]
 ah = 0x09 [ ! ]
 
 ### Funciones de disco ###
-- leer la primera enrada de un directorio
+- leer la primera enrada del directorio actual
 ah = 0x0A
+bx = direccion del buffer a cargar los datos del archivo obtenido
+ch = el kernel devolvera un 1 si hay mas de un archivo, 0 si ya no hay mas archivos
 
 - leer la siguente entrada del directorio actual
 

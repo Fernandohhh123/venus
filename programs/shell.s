@@ -9,7 +9,7 @@ start_terminal:
     ;mov ah, 0x05
     ;int 0x80
 
-    call    .clear_command_buffer
+    call    clear_command_buffer
 
     mov     ah, 0x02
     mov     bx, msg_welcome
@@ -33,11 +33,11 @@ start_terminal:
     mov     al, 00000111b
     int     0x80
 
-	jmp     .terminal_loop
+	jmp     terminal_loop
 
 ;--------------------------
 
-.clear_command_buffer:
+clear_command_buffer:
     push    ax
     push    bx
     push    cx
@@ -54,44 +54,44 @@ ret
 ; ################################
 ; Main loop del programa
 ; ################################
-.terminal_loop:
+terminal_loop:
 
     ;getchar
     mov     ah, 0x06
     int     0x80
 
     cmp     al, 0x00
-    je      .terminal_loop
+    je      terminal_loop
 
-    ;comprobamos backspace
+    ;comprobamosbackspace
     cmp     al, 0x08
-    je      .call_backspace
+    je      .callbackspace
 
     ;comprobamos el salto de linea
     cmp     al, 0x0A
-    je      .call_process_command
+    je      .callprocess_command
 
     ;metemos el caracter al buffer
 .normal_char:
-    call    .add_char_to_buffer
-    jmp     .terminal_loop
+    call    add_char_to_buffer
+    jmp     terminal_loop
 
 
-.call_process_command:
-    call    .process_command
-    jmp     .terminal_loop
+.callprocess_command:
+    call    process_command
+    jmp     terminal_loop
 
-.call_backspace:
-    call    .backspace
+.callbackspace:
+    call    backspace
 
-    jmp     .terminal_loop
+    jmp     terminal_loop
 
 
 ;#################################
 ; Agregando el caracter al buffer
 ;#################################
 ;el char esta en AL
-.add_char_to_buffer:
+add_char_to_buffer:
     push    bx
     push    es
 
@@ -121,9 +121,9 @@ ret
 ret
 
 ; ########################
-; Procesamos el backspace
+; Procesamos elbackspace
 ; ########################
-.backspace:
+backspace:
     push    ax
     push    bx
 
@@ -132,7 +132,7 @@ ret
     ;comprobamos que haya algo en el buffer
     mov     bl, byte [terminal_buffer_offset]
     cmp     bl, 0x00
-    je      .end_backspace
+    je      .endbackspace
 
     dec     bl
     mov     byte [terminal_buffer_offset], bl
@@ -151,7 +151,7 @@ ret
     mov     al, 0x08
     int     0x80
 
-.end_backspace:
+.endbackspace:
 
     pop     bx
     pop     ax
@@ -161,7 +161,7 @@ ret
 ; #####################################
 ; Identificacion de los comandos
 ; #####################################
-.process_command:
+process_command:
     push    ax
     push    bx
     push    cx
@@ -175,37 +175,37 @@ ret
     mov     bl, byte [terminal_buffer_offset]
 
     cmp     bl, 0x00
-    je      .end_process_command
+    je      end_process_command
 
     ; Si hay algo, lo terminamos con 0x00
     mov     byte [command_buffer + bx], 0x00
 
     ; Identificamos el comando
-    ; strcmp
+    ;strcmp
     mov     si, command_clear_screen
     mov     di, command_buffer
-    call    .strcmp
+    call    strcmp
 
     cmp     al, 0
     je      .call_exec_clear
 
     mov     si, command_poweroff
-    call    .strcmp
+    call    strcmp
     cmp     al, 0
     je      .call_exec_poweroff
 
     mov     si, command_help
-    call    .strcmp
+    call    strcmp
     cmp     al, 0
     je     .call_exec_help
 
     mov     si, command_ls
-    call    .strcmp
+    call    strcmp
     cmp     al, 0
     je      .call_exec_ls
 
     mov     si, command_exit
-    call    .strcmp
+    call    strcmp
     cmp     al, 0
     je      .call_exec_exit
 
@@ -213,26 +213,26 @@ ret
 
 ; salto a las rutinas para cada comando interno
 .call_exec_clear:
-    call    .fclear
-    jmp     .end_process_command
+    call    fclear
+    jmp     end_process_command
 
 .call_exec_poweroff:
-    call    .fpoweroff
-    jmp     .end_process_command
+    call    fpoweroff
+    jmp     end_process_command
 
 .call_exec_help:
-    call    .fhelp
-    jmp     .end_process_command
+    call    fhelp
+    jmp     end_process_command
 
 .call_exec_ls:
-    call    .fls
-    jmp     .end_process_command
+    call    fls
+    jmp     end_process_command
 
 .call_exec_exit:
-    call    .fexit
-    jmp     .end_process_command
+    call    fexit
+    jmp     end_process_command
 
-    jmp     .end_process_command
+    jmp     end_process_command
 
     ; ####
     ; En caso de que no exista
@@ -247,7 +247,7 @@ ret
 ;---------------------------------------------
 ; Rutina para terminar de procesar el comando
 ;---------------------------------------------
-.end_process_command:
+end_process_command:
 
     ; ponemos el puntero del buffer en 0
     mov     al, byte [terminal_buffer_offset]
@@ -276,30 +276,31 @@ ret
 ; Ejecucion de comandos internos
 ; ###########################################
 
-.fclear:
+fclear:
     ; Llamada para limpiar la consola
     mov     ah, 0x05
     int     0x80
 ret
 
-.fpoweroff:
+fpoweroff:
     mov     ah, 0x07
     int     0x80
 ret
 
-.fhelp:
+fhelp:
     mov     ah, 0x02
     mov     bx, msg_help
     int     0x80
 ret
 
-.fls:
+fls:
     mov     ah, 0x01
     mov     al, "A"
     int     0x80
+
 ret
 
-.fexit:
+fexit:
     mov     ah, 0x02
     mov     bx, msg_bye
     int     0x80
@@ -316,7 +317,7 @@ ret
 ; las cadenas a comparar
 ; Coloca en el registro AL un 0 si las cadenas son iguales
 ; y u 1 si las cadenas no son iguales
-.strcmp:
+strcmp:
     push    bx
     push    si
     push    di
@@ -366,7 +367,7 @@ command_help db "help", 0x00
 command_ls db "ls", 0x00
 command_exit db "exit", 0x00
 
-msg_command_not_found db "Command not found", 0x00
+msg_command_not_found db "[ X ] Command not found", 0x00
 msg_help db 0x0A, 0x0D, "Terminal integrada", 0x0A, 0x0D
          db "Comandos internos:", 0xa, 0xd
          db "clear - Limpiar la pantalla",0xa, 0xd
