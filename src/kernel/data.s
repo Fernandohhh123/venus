@@ -74,7 +74,7 @@ cursor_y db 0 ; posicion Y del cursor en el monitor
 
 ;--------------------------------------------------------
 ;Datos para el buffer de teclado keyboard_handler
-kb_buffer db 32 dup(0) ;reservamos 16 bytes iniciados en 0
+kb_buffer db 32 dup(0) ;reservamos 32 bytes iniciados en 0
 kb_buffer_head db 0
 kb_buffer_tail db 0
 
@@ -82,7 +82,7 @@ kb_buffer_tail db 0
 ; Esto es el mapeo de memoria de los scancodes del teclado a codigo ascii
 ascii_table:
 	db '0'
-	db 'E' ;esc
+	db 27d ;esc
 	db '1', '2', '3', '4' ,'5', '6', '7', '8', '9', '0'
 	db '-', '='
 	db 0x08 ; backspace
