@@ -4,12 +4,12 @@
 ; El codigo de este archivo forma parte del kernel
 
 ; Funciones que contiene el archivo
-; .clear_screen:
-; .print_str:
-; .putchar:
-; .gotoxy:
-; .set_text_color:
-; .getchar:
+; clear_screen:
+; print_str:
+; putchar:
+; gotoxy:
+; set_text_color:
+; getchar:
 
 ;------------------------------------------------
 ;Seccion para manejar flujo de salida de datos
@@ -245,6 +245,9 @@ process_special_char:
     je      print_endl
     cmp     al, 0x0D ;retorno de carro
     je      print_ret_carro
+
+	; En caso de que ningun caracter coincida
+	jmp		done_process_special_char
 
 print_endl:
     mov     bl, byte [cursor_y]
