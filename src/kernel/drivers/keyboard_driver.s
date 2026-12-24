@@ -1,8 +1,6 @@
 ;Este archivo contiene codigo para gestionar
 ; el hardare de teclado
 
-
-
 ; funcion para procesar el teclado
 keyboard_handler:
     push ax
@@ -14,7 +12,7 @@ keyboard_handler:
 	in al, 0x60
 
     ; Verificamos si se presiono alguna tecla
-	test al, 0x80
+	test al, 0x80 ;
 	jnz .fin_kb_handler ;por si no se presiono una tecla
 
 	; Si se preciono una tecla...
