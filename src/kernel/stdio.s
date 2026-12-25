@@ -355,3 +355,14 @@ getchar:
 
 	pop bx
 ret
+
+; Procedimiento para agregar caracteres al buffer del teclado
+;  el caracter a guardar esta en AL
+k_add_char_to_buffer:
+	push	ax
+	push	bx
+
+
+	pop		bx
+	pop		ax
+ret
