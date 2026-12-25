@@ -87,7 +87,10 @@ main_loop:
 
 	; antes de llamar al programa, guardamos la pila
 	mov		word [kernel_sp], sp
-	call			start_terminal
+	call	start_terminal
+
+	; Proteccion de pila por si el programa termina
+	;  con ret y no con una syscall
 	mov		sp, word [kernel_sp]
 
 	jmp     main_loop
@@ -108,6 +111,8 @@ syscall_dispatcher:
     push    ds
     push    di
 
+	; Seteamos SI para obtener el argumento de AH
+	;  que le dice al kernel que llamada usar
     mov     si, ax
     and     si, 0xFF00
     shr     si, 7
