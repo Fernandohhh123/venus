@@ -71,6 +71,11 @@ terminal_loop:
     cmp     al, 0x0A
     je      .callprocess_command
 
+	; Si no es un caracter normal,
+	;  volvemos al principio del loop
+	cmp		al, 0x20
+	jl		terminal_loop
+
     ;metemos el caracter al buffer
 .normal_char:
     call    add_char_to_buffer
