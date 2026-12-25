@@ -6,6 +6,11 @@ keyboard_handler:
     push ax
 	push bx
 	push cx
+	push	ds
+
+	; Movemos DS al segmento del kernel
+	mov		ax, 0x1000
+	mov		ds, ax
 
     ; Leemos algo de la salida del teclado
     ; que ha sido puesto en el puerto 0x60
@@ -33,6 +38,7 @@ keyboard_handler:
 	mov al, 0x20 ;00100000b
 	out 0x20, al
 
+	pop		ds
     pop cx
 	pop bx
 	pop ax
